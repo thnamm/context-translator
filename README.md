@@ -26,9 +26,9 @@ Unlike traditional word-by-word translators, ContextLens analyzes the surroundin
 ## Quick Installation (30 Seconds — No API Key Needed)
 
 1. **Download or Clone:**
-   - Download the latest `.zip` from **Releases** (and unzip it), **or** clone this repository:
+   - Download the latest `.zip` from **[GitHub Releases](https://github.com/thnamm/context-translator/releases)** (and unzip it), **or** clone this repository:
      ```bash
-     git clone https://github.com/YOUR_USERNAME/context-translator.git
+     git clone https://github.com/thnamm/context-translator.git
      ```
 2. Open your Chromium browser and visit `chrome://extensions/` (or `brave://extensions/`, `arc://extensions/`, `edge://extensions/`).
 3. Turn on **Developer mode** (top-right toggle).

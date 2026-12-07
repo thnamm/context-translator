@@ -26,9 +26,9 @@
 ## Hướng dẫn cài đặt nhanh (30 giây — Không cần API Key)
 
 1. **Tải mã nguồn:**
-   - Tải file `.zip` mới nhất tại mục **Releases** trên GitHub rồi giải nén, **hoặc** clone repo:
+   - Tải file `.zip` mới nhất tại mục **[GitHub Releases](https://github.com/thnamm/context-translator/releases)** rồi giải nén, **hoặc** clone repo:
      ```bash
-     git clone https://github.com/YOUR_USERNAME/context-translator.git
+     git clone https://github.com/thnamm/context-translator.git
      ```
 2. Mở trình duyệt và truy cập `chrome://extensions/` (hoặc `brave://extensions/`, `arc://extensions/`, `edge://extensions/`).
 3. Bật công tắc **Developer mode (Chế độ dành cho nhà phát triển)** ở góc trên bên phải.
