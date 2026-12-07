@@ -4,7 +4,10 @@
 
 ![Manifest V3](https://img.shields.io/badge/Chrome_Extension-Manifest_V3-2563eb?style=flat-square)
 ![Zero Build](https://img.shields.io/badge/Dependencies-Zero_Build-059669?style=flat-square)
+![Vibe Coding](https://img.shields.io/badge/Built_with-Vibe_Coding_(No--Code)-8b5cf6?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)
+
+> **Note:** This project is a **100% Vibe Coding (No-Code)** product — conceptualized, designed, iterated, and built entirely through natural-language prompting with AI, without writing manual code.
 
 **ContextLens** is a lightweight, minimalist browser extension (Chrome, Brave, Arc, Edge) that translates highlighted words, phrases, and paragraphs **accurately in context**.
 

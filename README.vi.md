@@ -4,7 +4,10 @@
 
 ![Manifest V3](https://img.shields.io/badge/Chrome_Extension-Manifest_V3-2563eb?style=flat-square)
 ![Zero Build](https://img.shields.io/badge/Dependencies-Zero_Build-059669?style=flat-square)
+![Vibe Coding](https://img.shields.io/badge/Built_with-Vibe_Coding_(No--Code)-8b5cf6?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)
+
+> **Ghi chú:** Đây là một sản phẩm **100% Vibe Coding (No-Code)** — toàn bộ ý tưởng, kiến trúc, giao diện và tính năng đều được xây dựng và tinh chỉnh hoàn toàn thông qua hội thoại tự nhiên cùng AI mà không cần tự gõ code thủ công.
 
 **ContextLens** là tiện ích mở rộng trình duyệt (Chrome, Brave, Arc, Edge) gọn nhẹ giúp dịch từ vựng, cụm từ và đoạn văn **chuẩn xác theo ngữ cảnh đang đọc**.
 
