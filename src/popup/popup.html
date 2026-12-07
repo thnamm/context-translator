@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextLens</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="../../assets/icons/icon48.png" alt="ContextLens" class="logo" />
+        <div>
+          <h1>ContextLens</h1>
+          <p class="subtitle" data-i18n="appSubtitle">Dịch thông minh đúng ngữ cảnh</p>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="UI Language">
+        <button type="button" class="ui-lang-btn active" data-uilang="vi">VI</button>
+        <button type="button" class="ui-lang-btn" data-uilang="en">EN</button>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="general" data-i18n="tabGeneral">Tùy chọn</button>
+      <button type="button" class="tab" data-tab="ai" data-i18n="tabAI">Nâng cấp AI</button>
+      <button type="button" class="tab" data-tab="vocab">
+        <span data-i18n="tabVocab">Từ đã lưu</span>
+        <span id="vocab-count" class="badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: GENERAL (Clean, welcoming for everyday users) -->
+    <section id="tab-general" class="tab-panel active">
+      <div class="field">
+        <label for="target-lang" data-i18n="labelTargetLang">Ngôn ngữ dịch sang (Đích)</label>
+        <select id="target-lang"></select>
+      </div>
+
+      <div class="field card-box">
+        <label class="checkbox-row">
+          <input type="checkbox" id="auto-reverse" checked />
+          <span data-i18n="labelReverseLang">Tự đảo sang ngôn ngữ này nếu văn bản trùng tiếng đích</span>
+        </label>
+        <select id="reverse-lang" class="mt-6"></select>
+      </div>
+
+      <div class="field">
+        <label for="purpose" data-i18n="labelPurpose">Mục đích sử dụng</label>
+        <select id="purpose"></select>
+        <input
+          type="text"
+          id="custom-domain"
+          class="mt-6"
+          style="display: none;"
+          placeholder="VD: Y khoa, Luật, An toàn thông tin, Rust..."
+        />
+      </div>
+
+      <div class="field">
+        <label for="theme" data-i18n="labelTheme">Giao diện hiển thị</label>
+        <select id="theme">
+          <option value="auto" data-i18n="themeAuto">Tự động theo hệ thống (Sáng / Tối)</option>
+          <option value="light" data-i18n="themeLight">Sáng thanh lịch (Light)</option>
+          <option value="dark" data-i18n="themeDark">Tối dịu mắt (Dark)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="memory-ttl" data-i18n="labelMemoryTtl">Tự dọn bộ nhớ tạm khi không dùng</label>
+          <button type="button" id="clear-memory" class="link-btn" data-i18n="clearNow">Dọn ngay</button>
+        </div>
+        <select id="memory-ttl">
+          <option value="60" data-i18n="ttl60">Sau 1 giờ không sử dụng</option>
+          <option value="90" selected data-i18n="ttl90">Sau 1.5 giờ không sử dụng (Khuyên dùng)</option>
+          <option value="120" data-i18n="ttl120">Sau 2 giờ không sử dụng</option>
+        </select>
+        <p class="hint" id="memory-stats"></p>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="show-floating" checked />
+          <span data-i18n="labelShowFloating">Hiện nút dịch nhỏ khi bôi đen văn bản</span>
+        </label>
+      </div>
+
+      <div class="tip-banner" data-i18n="shortcutHint">
+        Mẹo: Bôi đen chữ rồi nhấn Option + T (Alt + T) hoặc Chuột phải để dịch ngay.
+      </div>
+
+      <div class="actions">
+        <button type="button" id="save-general-btn" class="btn primary" data-i18n="saveSettings">Lưu thay đổi</button>
+      </div>
+      <div id="general-status" class="status"></div>
+    </section>
+
+    <!-- TAB 2: AI ENGINE (Optional deep contextual AI upgrade) -->
+    <section id="tab-ai" class="tab-panel">
+      <p class="section-desc" data-i18n="engineSectionDesc"></p>
+
+      <div class="field">
+        <label for="engine-mode" data-i18n="labelEngineMode">Chế độ hoạt động</label>
+        <select id="engine-mode">
+          <option value="smart" data-i18n="engineSmart">Tự động (Dùng ngay miễn phí · Tự bật AI nếu có Key/Ollama)</option>
+          <option value="free" data-i18n="engineFree">Chỉ dùng Dịch Nhanh Miễn Phí (Không gọi AI)</option>
+        </select>
+      </div>
+
+      <div id="ai-providers-box">
+        <div class="field">
+          <label for="provider-mode" data-i18n="labelProviderOrder">Nguồn AI ưu tiên</label>
+          <select id="provider-mode">
+            <option value="auto" data-i18n="providerAuto">Tự động tối ưu & dự phòng chéo</option>
+            <option value="gemini" data-i18n="providerGemini">Google Gemini API</option>
+            <option value="groq" data-i18n="providerGroq">Groq LPU (Siêu tốc ~0.3s)</option>
+            <option value="ollama" data-i18n="providerOllama">Ollama Local (Chạy trên máy cá nhân)</option>
+          </select>
+        </div>
+
+        <div class="field card-box">
+          <div class="label-row">
+            <label for="api-key" data-i18n="labelGeminiKey">Gemini API Key (Tùy chọn)</label>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="ext-link" data-i18n="getFreeKey">Lấy key miễn phí</a>
+          </div>
+          <div class="input-row">
+            <input type="password" id="api-key" placeholder="AIza..." autocomplete="off" />
+            <button type="button" id="toggle-key" class="icon-btn" title="Show/Hide">👁</button>
+          </div>
+          <div class="label-row mt-8">
+            <label for="model" data-i18n="labelGeminiModel">Model Gemini</label>
+            <button type="button" id="refresh-models" class="link-btn" data-i18n="loadModels">↻ Tải model</button>
+          </div>
+          <select id="model">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+            <option value="gemma-3-27b-it">gemma-3-27b-it</option>
+            <option value="__custom__" data-i18n="customModelOpt">Tự nhập tên model...</option>
+          </select>
+          <input
+            type="text"
+            id="custom-model"
+            class="mt-6"
+            placeholder="gemini-3.5-flash"
+            style="display: none;"
+          />
+        </div>
+
+        <div class="field card-box">
+          <div class="label-row">
+            <label for="groq-key" data-i18n="labelGroqKey">Groq API Key (Tùy chọn — ~0.3s)</label>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="ext-link" data-i18n="getFreeKey">Lấy key miễn phí</a>
+          </div>
+          <div class="input-row">
+            <input type="password" id="groq-key" placeholder="gsk_..." autocomplete="off" />
+            <button type="button" id="toggle-groq" class="icon-btn" title="Show/Hide">👁</button>
+          </div>
+        </div>
+
+        <div class="field card-box">
+          <label data-i18n="labelOllama">Ollama Local (Tùy chọn — Offline)</label>
+          <div class="input-row">
+            <input type="text" id="ollama-url" placeholder="http://localhost:11434" />
+            <input type="text" id="ollama-model" placeholder="qwen2.5:7b" style="max-width: 120px;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="save-ai-btn" class="btn primary" data-i18n="saveSettings">Lưu thay đổi</button>
+        <button type="button" id="test-btn" class="btn secondary" data-i18n="testAI">Kiểm tra kết nối AI</button>
+      </div>
+      <div id="ai-status" class="status"></div>
+    </section>
+
+    <!-- TAB 3: SAVED VOCABULARY -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="vocab-toolbar">
+        <input type="text" id="vocab-search" placeholder="Tìm trong danh sách đã lưu..." />
+        <button type="button" id="export-md" class="btn secondary small" data-i18n="exportMd">Xuất .md</button>
+      </div>
+      <div id="vocab-list" class="vocab-list"></div>
+    </section>
+  </main>
+
+  <script src="../shared/constants.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

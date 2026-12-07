@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>ContextLens</title>
+  <style>
+    :root, html[data-theme="light"] {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #2563eb;
+    }
+    html[data-theme="dark"] {
+      --bg: #1c1c1e;
+      --bg-subtle: #262629;
+      --border: rgba(255, 255, 255, 0.11);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #3b82f6;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    select {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .source {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      max-height: 75px;
+      overflow-y: auto;
+    }
+    .primary {
+      font-size: 16.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .nuance {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    button {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="lang-bar">
+      <span id="src-pill" class="pill">AUTO</span>
+      <span>→</span>
+      <select id="lang-select"></select>
+    </div>
+  </div>
+  <div id="source" class="source"></div>
+  <div id="output">...</div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="quick.js"></script>
+</body>
+</html>
